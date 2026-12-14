@@ -383,7 +383,7 @@
     <div class="hero">
       <h1>Politique de Confidentialité</h1>
       <div class="hero-meta">
-        <span>Version 1.0 — Juin 2026</span>
+        <span>Version 2.0 — Décembre 2026</span>
       </div>
     </div>
 
@@ -393,17 +393,19 @@
         <ul class="toc-list">
           <li><a href="#s1">1. Introduction</a></li>
           <li><a href="#s2">2. Responsable du traitement</a></li>
-          <li><a href="#s3">3. Données collectées</a></li>
-          <li><a href="#s4">4. Finalités du traitement</a></li>
-          <li><a href="#s5">5. Base légale</a></li>
-          <li><a href="#s6">6. Partage des données</a></li>
-          <li><a href="#s7">7. Conservation des données</a></li>
-          <li><a href="#s8">8. Sécurité</a></li>
-          <li><a href="#s9">9. Vos droits</a></li>
-          <li><a href="#s10">10. Notifications push</a></li>
-          <li><a href="#s11">11. Données des mineurs</a></li>
-          <li><a href="#s12">12. Modifications</a></li>
-          <li><a href="#s13">13. Contact</a></li>
+          <li><a href="#s3">3. Données que nous enregistrons</a></li>
+          <li><a href="#s4">4. À quoi servent vos données</a></li>
+          <li><a href="#s5">5. Qui voit quoi</a></li>
+          <li><a href="#s6">6. Base légale</a></li>
+          <li><a href="#s7">7. Prestataires et pays d'hébergement</a></li>
+          <li><a href="#s8">8. Durée de conservation</a></li>
+          <li><a href="#s9">9. Supprimer votre compte</a></li>
+          <li><a href="#s10">10. Sécurité</a></li>
+          <li><a href="#s11">11. Vos droits</a></li>
+          <li><a href="#s12">12. Notifications push</a></li>
+          <li><a href="#s13">13. Données des mineurs</a></li>
+          <li><a href="#s14">14. Modifications</a></li>
+          <li><a href="#s15">15. Contact</a></li>
         </ul>
       </div>
 
@@ -413,16 +415,15 @@
           <h2>Introduction</h2>
         </div>
         <p>
-          Seetko attache une grande importance à la protection de vos données
-          personnelles. La présente Politique de Confidentialité décrit comment
-          nous collectons, utilisons, stockons et protégeons vos informations
-          lorsque vous utilisez notre application mobile disponible sur iOS et
-          Android.
+          Seetko aide à rendre les pièces d'identité perdues au Sénégal (carte
+          d'identité CEDEAO, passeport, permis de conduire). Cette page explique
+          simplement quelles données l'application enregistre, qui peut les voir,
+          combien de temps elles sont gardées et comment les effacer.
         </p>
         <p>
-          En utilisant Seetko, vous acceptez les pratiques décrites dans cette
-          politique. Si vous n'acceptez pas ces conditions, nous vous invitons à
-          ne pas utiliser l'application.
+          L'application n'est pas encore disponible : son lancement est prévu
+          début 2027 sur iOS et Android. Cette politique décrit l'application
+          telle qu'elle fonctionnera à sa sortie.
         </p>
       </div>
 
@@ -443,93 +444,140 @@
       <div class="section" id="s3">
         <div class="section-header">
           <div class="section-num">3</div>
-          <h2>Données collectées</h2>
+          <h2>Données que nous enregistrons</h2>
         </div>
-        <h3>3.1 Données que vous nous fournissez</h3>
-        <ul>
-          <li>Nom et prénom (lors de la création de votre compte)</li>
-          <li>Adresse email (pour l'authentification)</li>
-          <li>Numéro de téléphone (pour le contact entre utilisateurs)</li>
-          <li>Région géographique (pour le filtrage des annonces)</li>
-          <li>Photo de profil (optionnelle)</li>
-        </ul>
-        <h3>3.2 Données collectées automatiquement</h3>
+        <h3>3.1 Votre compte</h3>
         <ul>
           <li>
-            Token de notification push (Expo / FCM) pour l'envoi de
-            notifications
+            Votre adresse e-mail. Vous vous connectez soit avec un code reçu par
+            e-mail, soit avec votre compte Google.
           </li>
-          <li>Données d'utilisation anonymisées</li>
-          <li>Adresse IP et informations sur l'appareil</li>
+          <li>
+            Votre nom et votre prénom (ceux de votre compte Google si vous
+            l'utilisez pour vous connecter)
+          </li>
+          <li>
+            Votre numéro de téléphone. Il n'est jamais montré aux autres
+            utilisateurs.
+          </li>
+          <li>
+            Votre adresse : le lieu choisi, sa région et sa position (latitude et
+            longitude)
+          </li>
+          <li>Votre photo de profil, si vous en ajoutez une</li>
         </ul>
-        <h3>3.3 Données des documents d'identité</h3>
+        <h3>3.2 Les annonces de pièces trouvées</h3>
         <div class="highlight-box">
           <p>
-            Cette catégorie fait l'objet d'une attention particulière en raison
-            de la sensibilité des données impliquées.
+            Ces données concernent la personne qui a perdu sa pièce, pas
+            seulement la personne qui l'a trouvée. Nous les traitons avec une
+            attention particulière.
           </p>
         </div>
         <ul>
+          <li>Une photo de la pièce</li>
           <li>
-            Le nom et le prénom figurant sur la pièce sont extraits et stockés
-            pour affichage dans l'annonce
+            Ce qui est lu sur la pièce : nom, prénom, nationalité, type de pièce
+            et date d'expiration
           </li>
           <li>
-            Le numéro du document est <strong>haché (SHA-256)</strong> avant
-            stockage — jamais conservé en clair
+            Le numéro de la pièce et la date de naissance sont
+            <strong>hachés (SHA-256) sur votre téléphone</strong>, avant l'envoi.
+            Ils ne sont jamais enregistrés en clair.
           </li>
           <li>
-            La photo de la pièce est stockée en
-            <strong>accès restreint</strong> avec des URLs signées à durée
-            limitée (30 min)
+            Le lieu où la pièce a été trouvée (avec sa position) et la
+            description que vous écrivez
           </li>
-          <li>Aucune donnée biométrique n'est extraite ou stockée</li>
+          <li>
+            Aucune reconnaissance faciale n'est faite à partir de la photo de la
+            pièce
+          </li>
         </ul>
         <div style="margin-top: 12px">
-          <span class="security-badge">✓ Numéro haché SHA-256</span>
-          <span class="security-badge">✓ Images en accès restreint</span>
-          <span class="security-badge">✓ Zéro donnée biométrique</span>
+          <span class="security-badge">✓ Numéro et date de naissance hachés</span>
+          <span class="security-badge">✓ Photo floutée pour les autres</span>
+          <span class="security-badge">✓ Téléphone jamais affiché</span>
         </div>
+        <h3>3.3 Ce que vous faites dans l'application</h3>
+        <ul>
+          <li>Vos conversations et messages dans le chat de l'application</li>
+          <li>
+            Vos alertes de recherche (le numéro de pièce recherché est lui aussi
+            haché)
+          </li>
+          <li>Les signalements que vous faites</li>
+          <li>Les notifications que vous recevez</li>
+          <li>
+            Le jeton de notification de votre téléphone, pour vous envoyer des
+            notifications push
+          </li>
+          <li>
+            Si vous supprimez votre compte : le motif choisi et votre
+            commentaire, s'il y en a un
+          </li>
+        </ul>
+        <h3>3.4 Données techniques</h3>
+        <p>
+          L'application ne contient aucun outil de mesure d'audience ni de
+          publicité. Nos prestataires (voir section 7) peuvent enregistrer des
+          journaux techniques, comme l'adresse IP, pour faire fonctionner leurs
+          services.
+        </p>
       </div>
 
       <div class="section" id="s4">
         <div class="section-header">
           <div class="section-num">4</div>
-          <h2>Finalités du traitement</h2>
+          <h2>À quoi servent vos données</h2>
         </div>
         <ul>
           <li>
-            Fournir le service de mise en relation entre trouveurs et
-            propriétaires de pièces
+            Mettre en relation la personne qui a trouvé une pièce et celle qui
+            l'a perdue
           </li>
-          <li>Envoyer des notifications push lors d'événements importants</li>
+          <li>Vous prévenir quand une pièce correspond à votre alerte</li>
           <li>
-            Sécuriser la remise des documents via le système de code à 6
+            Organiser la remise : chat, rendez-vous et code de remise à 6
             chiffres
           </li>
-          <li>Améliorer les performances et la qualité de l'application</li>
-          <li>Prévenir la fraude et les utilisations abusives</li>
-          <li>Respecter nos obligations légales</li>
+          <li>
+            Traiter les signalements et empêcher les fraudes et les abus
+            (modération)
+          </li>
+          <li>Vous connecter à votre compte et le sécuriser</li>
         </ul>
+        <p>
+          Nous ne vendons pas vos données et nous ne les utilisons pas pour de
+          la publicité.
+        </p>
       </div>
 
       <div class="section" id="s5">
         <div class="section-header">
           <div class="section-num">5</div>
-          <h2>Base légale du traitement</h2>
+          <h2>Qui voit quoi</h2>
         </div>
         <ul>
           <li>
-            <strong>Exécution du contrat :</strong> traitement nécessaire à la
-            fourniture du service
+            <strong>Les autres utilisateurs</strong> voient les annonces : nom et
+            prénom inscrits sur la pièce, type de pièce, lieu de la trouvaille,
+            et la photo de la pièce <strong>floutée</strong>. Ils ne voient
+            jamais votre numéro de téléphone.
           </li>
           <li>
-            <strong>Consentement :</strong> pour les notifications push
-            (retirable à tout moment)
+            <strong>La personne qui récupère la pièce</strong> voit la photo en
+            clair, seulement une fois le rendez-vous fixé.
           </li>
           <li>
-            <strong>Intérêt légitime :</strong> sécurité de la plateforme,
-            prévention de la fraude
+            <strong>Les modérateurs de Seetko</strong> voient les annonces, leurs
+            photos en clair et les signalements, depuis un outil web séparé de
+            l'application. Il y a deux rôles (administrateur et modérateur) et
+            chaque décision de modération est enregistrée dans un journal.
+          </li>
+          <li>
+            <strong>Personne</strong>, ni l'équipe ni le trouveur, ne peut
+            relire le code de remise une fois créé (voir section 10).
           </li>
         </ul>
       </div>
@@ -537,57 +585,61 @@
       <div class="section" id="s6">
         <div class="section-header">
           <div class="section-num">6</div>
-          <h2>Partage des données</h2>
+          <h2>Base légale</h2>
         </div>
-        <p>
-          <strong
-            >Nous ne vendons jamais vos données personnelles à des
-            tiers.</strong
-          >
-        </p>
-        <p>
-          Nous partageons certaines données uniquement avec nos prestataires
-          techniques :
-        </p>
         <ul>
           <li>
-            <strong>Convex</strong> — base de données et backend (États-Unis)
+            <strong>Exécution du service :</strong> les traitements nécessaires
+            pour faire fonctionner Seetko (compte, annonces, chat, remise)
           </li>
           <li>
-            <strong>Cloudinary</strong> — stockage des images (États-Unis)
+            <strong>Consentement :</strong> les notifications push, que vous
+            pouvez couper à tout moment
           </li>
           <li>
-            <strong>Expo / Firebase FCM</strong> — notifications push
-            (États-Unis)
+            <strong>Intérêt légitime :</strong> la sécurité de la plateforme, la
+            modération et la prévention de la fraude
           </li>
         </ul>
-        <p>
-          Ces prestataires sont soumis à des obligations contractuelles strictes
-          de confidentialité.
-        </p>
       </div>
 
       <div class="section" id="s7">
         <div class="section-header">
           <div class="section-num">7</div>
-          <h2>Conservation des données</h2>
+          <h2>Prestataires et pays d'hébergement</h2>
         </div>
+        <p>
+          Seetko n'a pas ses propres serveurs. Nous utilisons ces prestataires
+          techniques, qui ne reçoivent que ce dont ils ont besoin pour leur
+          travail :
+        </p>
         <ul>
           <li>
-            Données de compte : conservées tant que votre compte est actif
+            <strong>Convex</strong> — base de données et serveurs de
+            l'application (serveurs en Irlande, Union européenne)
           </li>
-          <li>Annonces actives : conservées jusqu'à clôture ou suppression</li>
-          <li>Annonces archivées : supprimées après 90 jours</li>
           <li>
-            Codes de remise : supprimés immédiatement après validation ou
-            expiration
+            <strong>Cloudinary</strong> — stockage privé des photos
+            (États-Unis)
           </li>
-          <li>Logs techniques : conservés 30 jours maximum</li>
+          <li>
+            <strong>Expo</strong> — envoi des notifications push, transmises
+            ensuite par Apple ou Google (États-Unis)
+          </li>
+          <li>
+            <strong>Google</strong> — connexion avec un compte Google, et
+            suggestions d'adresses quand vous tapez un lieu (États-Unis)
+          </li>
+          <li>
+            <strong>Resend</strong> — envoi des codes de connexion par e-mail
+            (États-Unis)
+          </li>
         </ul>
         <div class="highlight-box">
           <p>
-            En cas de suppression de votre compte, toutes vos données
-            personnelles sont supprimées dans un délai de 24 heures.
+            Vos données sont donc hébergées en dehors du Sénégal : la base de
+            données en Irlande (Union européenne), les photos et les autres
+            services aux États-Unis.
           </p>
         </div>
       </div>
@@ -595,21 +647,44 @@
       <div class="section" id="s8">
         <div class="section-header">
           <div class="section-num">8</div>
-          <h2>Sécurité des données</h2>
+          <h2>Durée de conservation</h2>
         </div>
         <ul>
           <li>
-            Numéros de documents hachés en SHA-256, jamais stockés en clair
+            <strong>Votre compte :</strong> tant que vous le gardez. Pour
+            l'effacement, voir section 9.
           </li>
           <li>
-            Accès aux images restreint via URLs signées (expiration 30 minutes)
-          </li>
-          <li>Communications chiffrées via HTTPS/TLS</li>
-          <li>
-            Accès à la base de données limité aux seuls services autorisés
+            <strong>Annonce active :</strong> jusqu'à sa remise ou sa
+            suppression.
           </li>
           <li>
-            Code de remise à usage unique, haché et supprimé après utilisation
+            <strong>Annonce archivée</strong> (pièce remise ou annonce masquée
+            par la modération) : supprimée 90 jours après sa clôture, avec sa
+            photo, ses conversations, ses messages, ses signalements et ses
+            journaux de modération.
+          </li>
+          <li>
+            <strong>Annonce supprimée par son auteur :</strong> supprimée tout
+            de suite, avec les mêmes éléments.
+          </li>
+          <li>
+            <strong>Code de remise :</strong> valable 24 heures.
+          </li>
+        </ul>
+        <h3>Ce qu'il faut savoir aussi</h3>
+        <ul>
+          <li>
+            Les sauvegardes de notre base de données, si elles sont activées,
+            gardent une copie des données jusqu'à leur expiration.
+          </li>
+          <li>
+            Si vous vous connectez avec Google, Google garde ses propres données
+            de connexion, selon ses propres règles.
+          </li>
+          <li>
+            Une donnée effacée n'est plus utilisée, sauf dans des statistiques
+            anonymes (par exemple un nombre d'annonces).
           </li>
         </ul>
       </div>
@@ -617,56 +692,122 @@
       <div class="section" id="s9">
         <div class="section-header">
           <div class="section-num">9</div>
-          <h2>Vos droits</h2>
+          <h2>Supprimer votre compte</h2>
         </div>
         <p>
-          Conformément aux lois applicables sur la protection des données, vous
-          disposez des droits suivants :
+          Dans l'application : <strong>Profil → Modifier → Supprimer mon
+          compte</strong>. Vous choisissez un motif et pouvez ajouter un
+          commentaire.
         </p>
+        <h3>Juste après votre demande</h3>
+        <ul>
+          <li>Vous êtes déconnecté de tous vos appareils</li>
+          <li>Vos annonces sont masquées</li>
+          <li>
+            Les pièces d'autres personnes que vous aviez réservées sont libérées
+          </li>
+          <li>Vous ne recevez plus de notifications</li>
+        </ul>
+        <h3>30 jours après votre demande</h3>
+        <p>
+          Tout est effacé définitivement : votre compte, vos connexions, vos
+          alertes, vos notifications, vos annonces et leurs photos, vos
+          conversations et messages, les signalements que vous avez faits et
+          votre photo de profil.
+        </p>
+        <div class="highlight-box">
+          <p>
+            Vous changez d'avis ? Reconnectez-vous pendant ces 30 jours : la
+            suppression est annulée.
+          </p>
+        </div>
+        <h3>Bon à savoir</h3>
         <ul>
           <li>
-            <strong>Droit d'accès :</strong> obtenir une copie de vos données
-            personnelles
+            Notre équipe peut vous recontacter pendant ces 30 jours. Seul un
+            administrateur peut avancer l'effacement. Personne ne peut refuser
+            votre demande.
           </li>
           <li>
-            <strong>Droit de rectification :</strong> corriger des données
-            inexactes
+            La suppression est impossible tant qu'une remise est prévue sur une
+            de vos annonces (24 heures au plus). Elle redevient possible
+            ensuite.
           </li>
           <li>
-            <strong>Droit à l'effacement :</strong> demander la suppression de
-            vos données
-          </li>
-          <li>
-            <strong>Droit à la portabilité :</strong> recevoir vos données dans
-            un format structuré
-          </li>
-          <li>
-            <strong>Droit d'opposition :</strong> vous opposer à certains
-            traitements
-          </li>
-          <li>
-            <strong>Droit de retrait du consentement :</strong> pour les
-            notifications push
+            Après l'effacement, seul le motif de suppression est gardé, sans
+            aucun lien avec vous. Si vous étiez modérateur, vos décisions de
+            modération restent, signées « Utilisateur supprimé ».
           </li>
         </ul>
-        <p>
-          Pour exercer ces droits, contactez-nous à
-          <strong>contact@seetko.com</strong>. Nous répondrons dans un délai de
-          30 jours.
-        </p>
       </div>
 
       <div class="section" id="s10">
         <div class="section-header">
           <div class="section-num">10</div>
+          <h2>Sécurité</h2>
+        </div>
+        <ul>
+          <li>
+            Numéro de pièce et date de naissance hachés (SHA-256) avant l'envoi,
+            jamais enregistrés en clair
+          </li>
+          <li>
+            Photos des pièces stockées en privé, montrées floutées aux autres
+            utilisateurs. Les liens vers les photos expirent après 10 minutes.
+          </li>
+          <li>
+            Code de remise à 6 chiffres, valable 24 heures, enregistré haché
+            avec une clé secrète. Le propriétaire peut en demander un nouveau,
+            qui remplace l'ancien. Après 5 codes faux, il est annulé.
+          </li>
+          <li>Numéro de téléphone jamais montré : on échange par le chat</li>
+          <li>Échanges avec nos serveurs chiffrés (HTTPS)</li>
+          <li>
+            Outil de modération séparé, réservé aux administrateurs et
+            modérateurs, avec un journal de chaque décision
+          </li>
+        </ul>
+      </div>
+
+      <div class="section" id="s11">
+        <div class="section-header">
+          <div class="section-num">11</div>
+          <h2>Vos droits</h2>
+        </div>
+        <p>Vous pouvez à tout moment :</p>
+        <ul>
+          <li>
+            <strong>Savoir</strong> quelles données nous avons sur vous et en
+            recevoir une copie
+          </li>
+          <li><strong>Corriger</strong> une donnée inexacte</li>
+          <li>
+            <strong>Effacer</strong> vos données : directement dans
+            l'application (section 9) ou en nous écrivant
+          </li>
+          <li>
+            <strong>Vous opposer</strong> à un traitement, ou retirer votre
+            accord pour les notifications push
+          </li>
+        </ul>
+        <p>
+          Pour la copie de vos données, une correction ou une opposition,
+          écrivez-nous à <strong>contact@seetko.com</strong>. Nous répondons
+          dans un délai de 30 jours.
+        </p>
+      </div>
+
+      <div class="section" id="s12">
+        <div class="section-header">
+          <div class="section-num">12</div>
           <h2>Notifications push</h2>
         </div>
         <p>
-          L'application peut vous envoyer des notifications pour vous informer
-          d'événements importants (pièce correspondant à votre alerte,
-          rendez-vous fixé, remise confirmée).
+          L'application peut vous envoyer des notifications : une pièce
+          correspond à votre alerte, un nouveau message, un rendez-vous, une
+          remise confirmée.
         </p>
-        <p>Vous pouvez les désactiver à tout moment :</p>
+        <p>Vous pouvez les couper à tout moment :</p>
         <ul>
           <li><strong>iOS :</strong> Réglages → Seetko → Notifications</li>
           <li>
@@ -676,35 +817,33 @@
         </ul>
       </div>
 
-      <div class="section" id="s11">
-        <div class="section-header">
-          <div class="section-num">11</div>
-          <h2>Données des mineurs</h2>
-        </div>
-        <p>
-          Seetko n'est pas destiné aux personnes âgées de moins de 16 ans. Nous
-          ne collectons pas sciemment de données personnelles concernant des
-          mineurs. Si vous pensez qu'un mineur nous a fourni des données,
-          contactez-nous immédiatement à contact@seetko.com.
-        </p>
-      </div>
-
-      <div class="section" id="s12">
-        <div class="section-header">
-          <div class="section-num">12</div>
-          <h2>Modifications de la politique</h2>
-        </div>
-        <p>
-          Nous nous réservons le droit de modifier cette politique à tout
-          moment. En cas de modification substantielle, nous vous en informerons
-          par notification dans l'application ou par email au moins
-          <strong>30 jours avant</strong> l'entrée en vigueur des changements.
-        </p>
-      </div>
-
       <div class="section" id="s13">
         <div class="section-header">
           <div class="section-num">13</div>
+          <h2>Données des mineurs</h2>
+        </div>
+        <p>
+          Seetko est réservé aux personnes de 16 ans et plus. Si vous pensez
+          qu'un mineur nous a donné des données, écrivez-nous à
+          contact@seetko.com.
+        </p>
+      </div>
+
+      <div class="section" id="s14">
+        <div class="section-header">
+          <div class="section-num">14</div>
+          <h2>Modifications</h2>
+        </div>
+        <p>
+          Si cette politique change de façon importante, nous vous prévenons
+          dans l'application ou par e-mail avant que le changement s'applique.
+          La date de la version en vigueur est indiquée en haut de cette page.
+        </p>
+      </div>
+
+      <div class="section" id="s15">
+        <div class="section-header">
+          <div class="section-num">15</div>
           <h2>Contact</h2>
         </div>
         <ul>
@@ -720,7 +859,7 @@
 
       <div class="contact-box">
         <h3>Une question sur vos données ?</h3>
-        <p>Notre équipe répond dans un délai de 24 heures.</p>
+        <p>Écrivez-nous, nous répondons dans un délai de 30 jours.</p>
         <a href="mailto:contact@seetko.com" class="contact-email"
           >contact@seetko.com</a
         >

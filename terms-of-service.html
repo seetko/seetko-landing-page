@@ -349,7 +349,7 @@
     </nav>
     <div class="hero">
       <h1>Conditions d'utilisation</h1>
-      <span>Version 1.0 — Juin 2026</span>
+      <span>Version 2.0 — Décembre 2026</span>
     </div>
     <div class="container">
       <div class="toc">
@@ -375,8 +375,8 @@
         </div>
         <p>
           Les présentes Conditions Générales d'Utilisation (CGU) régissent
-          l'accès et l'utilisation de l'application mobile Seetko, disponible
-          sur iOS et Android.
+          l'accès et l'utilisation de l'application mobile Seetko, dont la
+          sortie sur iOS et Android est prévue début 2027.
         </p>
         <p>
           En téléchargeant, installant ou utilisant l'application, vous acceptez
@@ -404,6 +404,9 @@
           <li>La création d'annonces pour les pièces d'identité trouvées</li>
           <li>La recherche de pièces perdues par nom, prénom ou numéro</li>
           <li>Un système d'alertes par notification push</li>
+          <li>
+            Un chat dans l'application, sans partager son numéro de téléphone
+          </li>
           <li>Un mécanisme de remise sécurisée par code à 6 chiffres</li>
           <li>Un filtrage par région géographique</li>
         </ul>
@@ -419,7 +422,9 @@
         </div>
         <h3>3.1 Création de compte</h3>
         <ul>
-          <li>Nécessite une adresse email valide</li>
+          <li>
+            Connexion avec un code reçu par e-mail ou avec un compte Google
+          </li>
           <li>Vous devez fournir des informations exactes et à jour</li>
           <li>Vous devez avoir au moins 16 ans</li>
         </ul>
@@ -442,7 +447,7 @@
         <ul>
           <li>Créer des annonces pour des pièces réellement trouvées</li>
           <li>Rechercher sa propre pièce perdue</li>
-          <li>Contacter un trouveur via les canaux proposés</li>
+          <li>Contacter un trouveur par le chat de l'application</li>
           <li>Signaler des annonces inappropriées</li>
         </ul>
         <h3>4.2 Comportements interdits</h3>
@@ -469,8 +474,10 @@
           propriétaire légitime.
         </p>
         <div class="hl">
-          Les numéros de document sont automatiquement hachés (SHA-256). Vous ne
-          devez pas tenter de contourner ces mécanismes de protection.
+          Le numéro de la pièce et la date de naissance sont hachés (SHA-256)
+          sur votre téléphone avant l'envoi. La photo de la pièce est montrée
+          floutée aux autres utilisateurs. Vous ne devez pas tenter de
+          contourner ces protections.
         </div>
       </div>
       <div class="section" id="s6">
@@ -480,7 +487,13 @@
         </div>
         <ul>
           <li>
-            Le code de remise est à usage unique et expire après 24 heures
+            Le propriétaire reçoit un code de remise à 6 chiffres, valable 24
+            heures. Il le donne au trouveur, qui le saisit pour confirmer la
+            remise.
+          </li>
+          <li>
+            Le propriétaire peut demander un nouveau code, qui remplace
+            l'ancien. Après 5 codes faux, le code est annulé.
           </li>
           <li>
             Seetko ne garantit pas la bonne conduite des parties lors du
@@ -522,9 +535,17 @@
           <h2>Suspension et résiliation</h2>
         </div>
         <p>
-          Seetko peut suspendre votre compte en cas de violation des CGU,
-          comportement frauduleux ou inactivité prolongée. Vous pouvez supprimer
-          votre compte à tout moment depuis les paramètres.
+          Seetko peut suspendre votre compte ou masquer vos annonces en cas de
+          violation des CGU ou de comportement frauduleux.
+        </p>
+        <p>
+          Vous pouvez supprimer votre compte dans l'application :
+          <strong>Profil → Modifier → Supprimer mon compte</strong>. Il est
+          désactivé tout de suite, puis effacé définitivement 30 jours plus
+          tard. Pendant ces 30 jours, il suffit de vous reconnecter pour annuler.
+          La suppression n'est pas possible tant qu'une remise est prévue sur
+          une de vos annonces (24 heures au plus). Le détail est dans notre
+          <a href="/privacy-policy.html#s9">Politique de Confidentialité</a>.
         </p>
       </div>
       <div class="section" id="s10">
