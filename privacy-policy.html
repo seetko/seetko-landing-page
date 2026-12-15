@@ -518,7 +518,26 @@
             commentaire, s'il y en a un
           </li>
         </ul>
-        <h3>3.4 Données techniques</h3>
+        <h3>3.4 La demande de rendez-vous</h3>
+        <p>
+          Pour demander un rendez-vous, la personne qui cherche sa pièce prouve
+          qu'elle est à elle, avec une preuve au choix :
+        </p>
+        <ul>
+          <li>
+            le numéro de la pièce ou sa date de naissance : nous les comparons
+            aux empreintes hachées de l'annonce, sans jamais les enregistrer.
+            Seul le nombre de preuves fausses est gardé (5 au plus) ;
+          </li>
+          <li>
+            ou un <strong>selfie</strong>, pris avec votre accord. Il est montré
+            uniquement au trouveur, qui le compare à la photo de la pièce.
+            Aucune reconnaissance faciale automatique n'est faite. Le selfie est
+            effacé dès la réponse du trouveur, et au plus tard 48 heures après
+            l'envoi.
+          </li>
+        </ul>
+        <h3>3.5 Données techniques</h3>
         <p>
           L'application ne contient aucun outil de mesure d'audience ni de
           publicité. Nos prestataires (voir section 7) peuvent enregistrer des
@@ -568,7 +587,13 @@
           </li>
           <li>
             <strong>La personne qui récupère la pièce</strong> voit la photo en
-            clair, seulement une fois le rendez-vous fixé.
+            clair, seulement après que le trouveur a accepté sa demande de
+            rendez-vous, et pendant les 3 jours du rendez-vous.
+          </li>
+          <li>
+            <strong>Le trouveur</strong> voit le résultat de la preuve
+            (« numéro vérifié », « date de naissance vérifiée ») ou le selfie,
+            seulement tant que la demande attend sa réponse.
           </li>
           <li>
             <strong>Les modérateurs de Seetko</strong> voient les annonces, leurs
@@ -595,7 +620,8 @@
           </li>
           <li>
             <strong>Consentement :</strong> les notifications push, que vous
-            pouvez couper à tout moment
+            pouvez couper à tout moment, et le selfie envoyé avec une demande de
+            rendez-vous, que vous pouvez remplacer par une autre preuve
           </li>
           <li>
             <strong>Intérêt légitime :</strong> la sécurité de la plateforme, la
@@ -617,7 +643,8 @@
         <ul>
           <li>
             <strong>Convex</strong> — base de données et serveurs de
-            l'application (serveurs en Irlande, Union européenne)
+            l'application, et stockage temporaire des selfies (serveurs en
+            Irlande, Union européenne)
           </li>
           <li>
             <strong>Cloudinary</strong> — stockage privé des photos
@@ -670,7 +697,17 @@
             de suite, avec les mêmes éléments.
           </li>
           <li>
-            <strong>Code de remise :</strong> valable 24 heures.
+            <strong>Demande de rendez-vous :</strong> expire après 48 heures
+            sans réponse du trouveur.
+          </li>
+          <li>
+            <strong>Selfie :</strong> effacé dès la réponse du trouveur,
+            l'annulation ou l'expiration de la demande, et au plus tard après 48
+            heures.
+          </li>
+          <li>
+            <strong>Rendez-vous et code de remise :</strong> valables 3 jours
+            (72 heures).
           </li>
         </ul>
         <h3>Ce qu'il faut savoir aussi</h3>
@@ -731,7 +768,7 @@
           </li>
           <li>
             La suppression est impossible tant qu'une remise est prévue sur une
-            de vos annonces (24 heures au plus). Elle redevient possible
+            de vos annonces (3 jours au plus). Elle redevient possible
             ensuite.
           </li>
           <li>
@@ -757,7 +794,12 @@
             utilisateurs. Les liens vers les photos expirent après 10 minutes.
           </li>
           <li>
-            Code de remise à 6 chiffres, valable 24 heures, enregistré haché
+            Rendez-vous accordé seulement par le trouveur, après une preuve
+            (numéro, date de naissance ou selfie). Après 5 preuves fausses, la
+            demande n'est plus possible pour cette pièce.
+          </li>
+          <li>
+            Code de remise à 6 chiffres, valable 3 jours, enregistré haché
             avec une clé secrète. Le propriétaire peut en demander un nouveau,
             qui remplace l'ancien. Après 5 codes faux, il est annulé.
           </li>
