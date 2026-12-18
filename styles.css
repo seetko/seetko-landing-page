@@ -1333,10 +1333,9 @@ em {
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 36px;
-  align-items: end;
-  padding: 56px 24px 0;
+  justify-items: center;
+  text-align: center;
+  padding: 56px 24px;
   border-radius: 40px;
   background:
     radial-gradient(circle at 90% 10%, rgba(248, 0, 151, 0.45), transparent 45%),
@@ -1347,16 +1346,7 @@ em {
 
 @media (min-width: 768px) {
   .cta-section {
-    padding: 72px 64px 0;
-  }
-}
-
-@media (min-width: 960px) {
-  .cta-section {
-    grid-template-columns: 1fr 1fr;
-  }
-  .cta-text {
-    padding-bottom: 72px;
+    padding: 80px 64px;
   }
 }
 
@@ -1388,6 +1378,7 @@ em {
 }
 
 .cta-buttons {
+  justify-content: center;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -1414,10 +1405,37 @@ em {
   font-weight: 800;
 }
 
-/* Manège 3D : les 5 étapes de l'app tournent en rond */
-.cta-mockups {
-  padding-bottom: 40px;
+/* ── L'APP EN ACTION ── */
+.showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 16px 40px;
+  border-radius: 40px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(248, 0, 151, 0.4), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.14), transparent 40%),
+    linear-gradient(150deg, var(--violet-2), var(--violet));
 }
+
+@media (min-width: 768px) {
+  .showcase {
+    padding: 72px 40px 56px;
+  }
+}
+
+.showcase .section-head {
+  margin-bottom: 24px;
+}
+
+.section-title--light {
+  color: var(--white);
+}
+
+.section-title--light em {
+  color: var(--blush-2);
+}
+
+/* Manège : les 7 étapes de l'app tournent en rond */
 
 .carousel {
   --w: 150px;
@@ -1576,6 +1594,20 @@ em {
 .carousel-dot[aria-current='step']::before {
   width: 20px;
   background: var(--white);
+}
+
+/* 7 étapes : rangée de contrôles plus serrée sur petit écran */
+@media (max-width: 420px) {
+  .carousel-controls {
+    gap: 6px;
+  }
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .carousel-dot {
+    width: 18px;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
