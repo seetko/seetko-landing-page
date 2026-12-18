@@ -168,6 +168,12 @@
         <symbol id="i-heart" viewBox="0 0 32 32">
           <path d="M16 27.5S4.5 21 4.5 12.8A6.3 6.3 0 0 1 16 9.2a6.3 6.3 0 0 1 11.5 3.6C27.5 21 16 27.5 16 27.5Z" fill="var(--ic-accent)" />
         </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        </symbol>
         <symbol id="i-arrow" viewBox="0 0 24 24">
           <path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
         </symbol>
@@ -586,40 +592,92 @@
             </div>
           </div>
           <div class="cta-mockups reveal">
-            <div class="mockup-phone mockup-far">
-              <div class="mockup-frame">
-                <img
-                  src="./assets/app-accueil.jpg"
-                  width="480"
-                  height="1043"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Capture de l'app : l'accueil, avec la recherche, les régions et les pièces trouvées, floutées"
-                />
+            <div class="carousel" role="group" aria-roledescription="carrousel" aria-label="Les étapes dans l'app">
+              <div class="carousel-stage">
+                <ul class="carousel-ring">
+                <li class="carousel-slide" data-caption="Cherchez votre pièce par nom ou par numéro">
+                  <div class="mockup-frame">
+                    <img
+                      src="./assets/app-accueil.jpg"
+                      width="480"
+                      height="1043"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Étape 1 : l'accueil, avec la recherche, les régions et les pièces trouvées, floutées"
+                    />
+                  </div>
+                </li>
+                <li class="carousel-slide" data-caption="Ouvrez l'annonce et contactez le trouveur">
+                  <div class="mockup-frame">
+                    <img
+                      src="./assets/app-annonce.jpg"
+                      width="480"
+                      height="1043"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Étape 2 : une annonce, avec la pièce floutée, le lieu où elle a été trouvée et le bouton Contacter"
+                    />
+                  </div>
+                </li>
+                <li class="carousel-slide" data-caption="Discutez sans partager votre numéro">
+                  <div class="mockup-frame">
+                    <img
+                      src="./assets/app-chat-avant.jpg"
+                      width="480"
+                      height="1043"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Étape 3 : la messagerie avec le trouveur, sans numéro de téléphone"
+                    />
+                  </div>
+                </li>
+                <li class="carousel-slide" data-caption="Demandez un rendez-vous avec une preuve">
+                  <div class="mockup-frame">
+                    <img
+                      src="./assets/app-demande.jpg"
+                      width="480"
+                      height="1043"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Étape 4 : le choix de la preuve : numéro de la pièce, date de naissance ou selfie"
+                    />
+                  </div>
+                </li>
+                <li class="carousel-slide" data-caption="Suivez la réponse du trouveur en direct">
+                  <div class="mockup-frame">
+                    <img
+                      src="./assets/app-chat-demande.jpg"
+                      width="480"
+                      height="1043"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Étape 5 : la demande de rendez-vous envoyée, en attente de la réponse du trouveur"
+                    />
+                  </div>
+                </li>
+                </ul>
               </div>
-            </div>
-            <div class="mockup-phone mockup-back">
-              <div class="mockup-frame">
-                <img
-                  src="./assets/app-chat-avant.jpg"
-                  width="480"
-                  height="1043"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Capture de l'app : la messagerie avec le trouveur, sans numéro de téléphone, et le bouton pour demander un rendez-vous"
-                />
-              </div>
-            </div>
-            <div class="mockup-phone mockup-front">
-              <div class="mockup-frame">
-                <img
-                  src="./assets/app-annonce.jpg"
-                  width="480"
-                  height="1043"
-                  loading="lazy"
-                  decoding="async"
-                  alt="Capture de l'app : une annonce, avec la pièce floutée, le lieu où elle a été trouvée et le bouton Contacter"
-                />
+              <p class="carousel-caption">
+                <span class="carousel-num" aria-hidden="true">1</span>
+                <span class="carousel-text">Cherchez votre pièce par nom ou par numéro</span>
+              </p>
+              <div class="carousel-controls">
+                <button type="button" class="carousel-btn carousel-prev" aria-label="Étape précédente">
+                  <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+                <div class="carousel-dots">
+                <button type="button" class="carousel-dot" aria-label="Étape 1" aria-current="step"></button>
+                <button type="button" class="carousel-dot" aria-label="Étape 2"></button>
+                <button type="button" class="carousel-dot" aria-label="Étape 3"></button>
+                <button type="button" class="carousel-dot" aria-label="Étape 4"></button>
+                <button type="button" class="carousel-dot" aria-label="Étape 5"></button>
+                </div>
+                <button type="button" class="carousel-btn carousel-next" aria-label="Étape suivante">
+                  <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+                <button type="button" class="carousel-btn carousel-play" aria-label="Mettre en pause">
+                  <svg aria-hidden="true"><use href="#i-pause" /></svg>
+                </button>
               </div>
             </div>
           </div>

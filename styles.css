@@ -29,6 +29,8 @@
   --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Mouvement à l'écran (rotation du manège) */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   /* Léger dépassement, réservé aux autocollants et pastilles (ludique) */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
@@ -1412,39 +1414,66 @@ em {
   font-weight: 800;
 }
 
+/* Manège 3D : les 5 étapes de l'app tournent en rond */
 .cta-mockups {
-  position: relative;
-  height: 280px;
+  padding-bottom: 40px;
+}
+
+.carousel {
+  --w: 150px;
+  --h: 326px; /* ratio des captures 480 × 1043 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
 }
 
 @media (min-width: 768px) {
-  .cta-mockups {
-    height: 480px;
+  .carousel {
+    --w: 172px;
+    --h: 374px;
   }
 }
 
-.mockup-phone {
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: calc(var(--h) + 40px);
+  perspective: 1100px;
+  touch-action: pan-y;
+}
+
+.carousel-ring {
   position: absolute;
-  bottom: -20px;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.carousel-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  /* --d : écart signé avec l'étape active (-2 à 2), --ad : sa valeur absolue (posés par main.js) */
+  transform: translateX(calc(var(--d, 0) * var(--w) * 0.72))
+    translateZ(calc(var(--ad, 0) * -150px)) rotateY(calc(var(--d, 0) * -30deg));
+  z-index: calc(10 - var(--ad, 0));
+  opacity: calc(1 - var(--ad, 0) * 0.3);
+  transition:
+    transform 900ms var(--ease-in-out),
+    opacity 900ms var(--ease-in-out);
 }
 
 .mockup-frame {
-  width: 110px;
-  height: 230px;
-  border-radius: 22px;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
   overflow: hidden;
-  border: 4px solid var(--white);
+  border: 5px solid var(--white);
   background: var(--white);
   box-shadow: 0 24px 48px rgba(26, 6, 56, 0.35);
-}
-
-@media (min-width: 768px) {
-  .mockup-frame {
-    width: 160px;
-    height: 340px;
-    border-radius: 30px;
-    border-width: 5px;
-  }
 }
 
 .mockup-frame img {
@@ -1454,41 +1483,104 @@ em {
   object-position: top;
 }
 
-.mockup-far {
-  left: 6%;
-  z-index: 1;
-  rotate: -9deg;
-  translate: 0 24px;
-}
-.mockup-back {
-  left: 30%;
-  z-index: 2;
-  rotate: -2deg;
-  translate: 0 8px;
-}
-.mockup-front {
-  left: 54%;
-  z-index: 3;
-  rotate: 7deg;
+.carousel-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 340px;
+  text-align: left;
 }
 
-.cta-mockups.settled .mockup-phone {
+.carousel-num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--violet);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.carousel-text {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--white);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    rotate 500ms var(--ease-spring),
-    translate 500ms var(--ease-spring);
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.carousel-btn:active {
+  transform: scale(0.92);
+}
+
+.carousel-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.carousel-prev svg {
+  rotate: 180deg;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 2px;
+}
+
+.carousel-dot {
+  width: 24px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.carousel-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  transition:
+    width 300ms var(--ease-out),
+    background-color 300ms ease;
+}
+
+.carousel-dot[aria-current='step']::before {
+  width: 20px;
+  background: var(--white);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cta-mockups.settled:hover .mockup-far {
-    rotate: -12deg;
-    translate: -10px 20px;
-  }
-  .cta-mockups.settled:hover .mockup-back {
-    translate: 0 -6px;
-  }
-  .cta-mockups.settled:hover .mockup-front {
-    rotate: 10deg;
-    translate: 10px -10px;
+  .carousel-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
   }
 }
 
@@ -1607,7 +1699,8 @@ footer {
   }
   .tile,
   .hero-scene > *,
-  .cta-mockups.settled .mockup-phone,
+  .carousel-ring,
+  .carousel-slide,
   .btn .ic use {
     transition: none;
   }
