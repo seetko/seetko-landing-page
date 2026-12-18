@@ -75,3 +75,83 @@ if (scene && finePointer && !reduceMotion) {
     scene.style.setProperty('--py', 0);
   });
 }
+
+// Manège des étapes : tourne seul toutes les 3,5 s, toujours dans le même sens
+const carousel = document.querySelector('.carousel');
+if (carousel) {
+  const slides = [...carousel.querySelectorAll('.carousel-slide')];
+  const dots = [...carousel.querySelectorAll('.carousel-dot')];
+  const num = carousel.querySelector('.carousel-num');
+  const text = carousel.querySelector('.carousel-text');
+  const playBtn = carousel.querySelector('.carousel-play');
+  const n = slides.length;
+  const indexOf = (s) => ((s % n) + n) % n;
+  let step = 0;
+  let playing = !reduceMotion; // mouvement réduit : rien ne tourne seul
+  let hovered = false;
+  let onScreen = false;
+
+  const show = (s) => {
+    step = s;
+    const i = indexOf(s);
+    slides.forEach((el, k) => {
+      // Écart le plus court avec l'étape active : celle qui sort d'un côté repasse derrière vers l'autre
+      let d = indexOf(k - i);
+      if (d > n / 2) d -= n;
+      el.style.setProperty('--d', d);
+      el.style.setProperty('--ad', Math.abs(d));
+      el.setAttribute('aria-hidden', String(d !== 0));
+    });
+    dots.forEach((d, k) =>
+      k === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'),
+    );
+    num.textContent = i + 1;
+    text.textContent = slides[i].dataset.caption;
+  };
+
+  // Vers l'étape k par le chemin le plus court
+  const goTo = (k) => {
+    let delta = indexOf(k - indexOf(step));
+    if (delta > n / 2) delta -= n;
+    show(step + delta);
+  };
+
+  const setPlaying = (on) => {
+    playing = on;
+    playBtn.setAttribute('aria-label', on ? 'Mettre en pause' : 'Lancer la rotation');
+    playBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play');
+  };
+  setPlaying(playing);
+
+  carousel.querySelector('.carousel-next').addEventListener('click', () => show(step + 1));
+  carousel.querySelector('.carousel-prev').addEventListener('click', () => show(step - 1));
+  dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+
+  // Pause tant que la souris ou le focus est dessus, ou qu'il est hors de l'écran
+  carousel.addEventListener('pointerenter', (e) => (hovered = e.pointerType === 'mouse'));
+  carousel.addEventListener('pointerleave', () => (hovered = false));
+  carousel.addEventListener('focusin', () => (hovered = true));
+  carousel.addEventListener('focusout', () => (hovered = false));
+  new IntersectionObserver(([entry]) => (onScreen = entry.isIntersecting)).observe(carousel);
+
+  // Glisser du doigt pour tourner à la main
+  const stage = carousel.querySelector('.carousel-stage');
+  let startX = null;
+  stage.addEventListener('pointerdown', (e) => (startX = e.clientX));
+  stage.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) {
+      show(step + (dx < 0 ? 1 : -1));
+      setPlaying(false); // la personne a pris la main
+    }
+  });
+
+  setInterval(() => {
+    if (playing && !hovered && onScreen && !document.hidden) show(step + 1);
+  }, 3500);
+
+  show(0);
+}
