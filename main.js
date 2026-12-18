@@ -81,6 +81,7 @@ const carousel = document.querySelector('.carousel');
 if (carousel) {
   const slides = [...carousel.querySelectorAll('.carousel-slide')];
   const dots = [...carousel.querySelectorAll('.carousel-dot')];
+  const steps = [...carousel.querySelectorAll('.carousel-step')]; // liste visible sur grand écran
   const num = carousel.querySelector('.carousel-num');
   const text = carousel.querySelector('.carousel-text');
   const playBtn = carousel.querySelector('.carousel-play');
@@ -90,6 +91,9 @@ if (carousel) {
   let playing = !reduceMotion; // mouvement réduit : rien ne tourne seul
   let hovered = false;
   let onScreen = false;
+  let elapsed = 0; // temps passé sur l'étape en cours (ms)
+  const DURATION = 3500;
+  const TICK = 100;
 
   const show = (s) => {
     step = s;
@@ -102,9 +106,13 @@ if (carousel) {
       el.style.setProperty('--ad', Math.abs(d));
       el.setAttribute('aria-hidden', String(d !== 0));
     });
-    dots.forEach((d, k) =>
-      k === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'),
+    [dots, steps].forEach((list) =>
+      list.forEach((d, k) =>
+        k === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'),
+      ),
     );
+    elapsed = 0;
+    steps.forEach((b) => b.style.setProperty('--progress', 0));
     num.textContent = i + 1;
     text.textContent = slides[i].dataset.caption;
   };
@@ -125,7 +133,9 @@ if (carousel) {
 
   carousel.querySelector('.carousel-next').addEventListener('click', () => show(step + 1));
   carousel.querySelector('.carousel-prev').addEventListener('click', () => show(step - 1));
-  dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+  [...dots, ...steps].forEach((d) =>
+    d.addEventListener('click', () => goTo((dots.includes(d) ? dots : steps).indexOf(d))),
+  );
   playBtn.addEventListener('click', () => setPlaying(!playing));
 
   // Pause tant que la souris ou le focus est dessus, ou qu'il est hors de l'écran
@@ -149,9 +159,13 @@ if (carousel) {
     }
   });
 
+  // Avance seul et remplit la barre de l'étape en cours ; tout s'arrête en pause
   setInterval(() => {
-    if (playing && !hovered && onScreen && !document.hidden) show(step + 1);
-  }, 3500);
+    if (!playing || hovered || !onScreen || document.hidden) return;
+    elapsed += TICK;
+    if (elapsed >= DURATION) return show(step + 1);
+    steps[indexOf(step)]?.style.setProperty('--progress', elapsed / DURATION);
+  }, TICK);
 
   show(0);
 }
