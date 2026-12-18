@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/a/:id",
+      "destination": "https://tremendous-corgi-729.convex.site/a/:id"
+    },
+    {
+      "source": "/api/auth/:path*",
+      "destination": "https://tremendous-corgi-729.convex.site/api/auth/:path*"
+    }
+  ]
+}
