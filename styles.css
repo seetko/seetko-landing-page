@@ -380,7 +380,7 @@ em {
 }
 
 .logo {
-  width: 108px;
+  width: 140px;
   height: auto;
 }
 
@@ -464,7 +464,7 @@ em {
     padding: 0 8px 0 16px;
   }
   .logo {
-    width: 92px;
+    width: 122px;
   }
   .nav-burger {
     display: block;
@@ -1872,7 +1872,7 @@ footer {
 }
 
 .logo--footer {
-  width: 140px;
+  width: 168px;
   margin-bottom: 12px;
 }
 
