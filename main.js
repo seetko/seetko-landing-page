@@ -76,6 +76,35 @@ if (scene && finePointer && !reduceMotion) {
   });
 }
 
+// Liste d'attente : inscription sans quitter la page
+const waitlist = document.querySelector('.waitlist');
+if (waitlist) {
+  const status = waitlist.querySelector('.waitlist-status');
+  const button = waitlist.querySelector('button');
+  waitlist.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Inscription en cours…';
+    const ok = await fetch(waitlist.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(waitlist))),
+    }).then(
+      (res) => res.ok,
+      () => false,
+    );
+    button.disabled = false;
+    if (ok) {
+      waitlist.querySelector('.waitlist-fields').hidden = true;
+      status.textContent = 'C’est noté ! Nous vous écrirons dès le lancement.';
+      status.focus();
+    } else {
+      status.innerHTML =
+        'L’inscription n’a pas marché. Vérifiez votre adresse et réessayez, ou écrivez à <a href="mailto:contact@seetko.com?subject=Liste%20d%27attente%20Seetko">contact@seetko.com</a>.';
+    }
+  });
+}
+
 // Manège des étapes : tourne seul toutes les 3,5 s, toujours dans le même sens
 const carousel = document.querySelector('.carousel');
 if (carousel) {
