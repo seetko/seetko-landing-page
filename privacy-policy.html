@@ -319,7 +319,7 @@
     <div class="hero">
       <h1>Politique de Confidentialité</h1>
       <div class="hero-meta">
-        <span>Version 2.2 — Décembre 2026</span>
+        <span>Version 2.3 — Décembre 2026</span>
       </div>
     </div>
 
@@ -502,6 +502,35 @@
           journaux techniques, comme l'adresse IP, pour faire fonctionner leurs
           services.
         </p>
+        <p>
+          <strong>Quand l'application rencontre une erreur ou se ferme toute
+          seule</strong>, un rapport est envoyé à notre prestataire Sentry pour
+          que nous puissions la corriger. Il contient :
+        </p>
+        <ul>
+          <li>
+            l'erreur, l'écran concerné, la date et la version de l'application ;
+          </li>
+          <li>
+            des informations sur le téléphone : modèle, système, langue, fuseau
+            horaire, type de connexion, mémoire, batterie et autorisations
+            données à l'application ;
+          </li>
+          <li>
+            dans certains cas, un identifiant technique de l'installation, qui
+            n'est pas relié à votre compte Seet'Ko ;
+          </li>
+          <li>
+            la ville approximative, déduite de l'adresse IP. L'adresse IP
+            elle-même n'est pas conservée dans le rapport.
+          </li>
+        </ul>
+        <p>
+          Nous n'y mettons ni votre nom, ni votre e-mail, ni votre numéro de
+          téléphone, ni vos messages, ni photo, ni capture d'écran. Un filtre
+          masque aussi les adresses e-mail et les numéros qui se trouveraient
+          dans le texte d'une erreur de l'application.
+        </p>
       </div>
 
       <div class="section" id="s4">
@@ -524,6 +553,7 @@
             (modération)
           </li>
           <li>Vous connecter à votre compte et le sécuriser</li>
+          <li>Trouver et corriger les erreurs de l'application</li>
         </ul>
         <p>
           Nous ne vendons pas vos données et nous ne les utilisons pas pour de
@@ -561,7 +591,9 @@
           <li>
             <strong>La personne qui récupère la pièce</strong> voit la photo en
             clair, seulement après que le trouveur a accepté sa demande de
-            rendez-vous, et pendant les 3 jours du rendez-vous.
+            rendez-vous, et pendant les 3 jours du rendez-vous. Son nom, la fin
+            de l'identifiant de son compte et la date sont écrits en filigrane
+            sur la photo, pour décourager tout partage.
           </li>
           <li>
             <strong>Le trouveur</strong> voit le résultat de la preuve
@@ -604,7 +636,8 @@
           </li>
           <li>
             <strong>Intérêt légitime :</strong> la sécurité de la plateforme, la
-            modération et la prévention de la fraude
+            modération, la prévention de la fraude et la correction des erreurs
+            de l'application
           </li>
         </ul>
       </div>
@@ -646,6 +679,10 @@
             (États-Unis)
           </li>
           <li>
+            <strong>Sentry</strong> — rapports d'erreur de l'application, sans
+            votre nom ni votre e-mail (serveurs en Allemagne, Union européenne)
+          </li>
+          <li>
             <strong>Vercel</strong> et <strong>Cloudflare</strong> — site
             seetko.com, page publique d'une annonce partagée et relais de la
             connexion avec Google (États-Unis)
@@ -654,8 +691,8 @@
         <div class="highlight-box">
           <p>
             Vos données sont donc hébergées en dehors du Sénégal : la base de
-            données en Irlande (Union européenne), les photos et les autres
-            services aux États-Unis.
+            données en Irlande et les rapports d'erreur en Allemagne (Union
+            européenne), les photos et les autres services aux États-Unis.
           </p>
         </div>
       </div>
@@ -671,6 +708,11 @@
             l'effacement, voir section 9.
           </li>
           <li>
+            <strong>Compte jamais confirmé :</strong> si un code de connexion est
+            demandé mais jamais saisi, l'adresse e-mail est effacée après 7
+            jours.
+          </li>
+          <li>
             <strong>Annonce active :</strong> jusqu'à sa remise ou sa
             suppression.
           </li>
@@ -682,7 +724,9 @@
           </li>
           <li>
             <strong>Annonce supprimée par son auteur :</strong> supprimée tout
-            de suite, avec les mêmes éléments.
+            de suite, avec les mêmes éléments. Si un signalement est en cours
+            d'examen, elle ne peut être supprimée qu'après la décision de la
+            modération ; son auteur peut la clôturer en attendant.
           </li>
           <li>
             <strong>Demande de rendez-vous :</strong> expire après 48 heures
@@ -711,6 +755,9 @@
             pouvez fermer celles de vos autres téléphones à tout moment
             (Profil → Paramètres → Sessions et appareils → Se déconnecter
             partout).
+          </li>
+          <li>
+            <strong>Rapport d'erreur :</strong> 90 jours au plus chez Sentry.
           </li>
         </ul>
         <h3>Ce qu'il faut savoir aussi</h3>
@@ -794,7 +841,9 @@
           </li>
           <li>
             Photos des pièces stockées en privé, montrées floutées aux autres
-            utilisateurs. Les liens vers les photos expirent après 10 minutes.
+            utilisateurs. Le lien vers une photo floutée
+            expire après 2 heures au plus, celui vers la photo en clair après 10
+            minutes au plus.
           </li>
           <li>
             Rendez-vous accordé seulement par le trouveur, après une preuve
